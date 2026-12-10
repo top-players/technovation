@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAVS' NEON RANGE | 5-Minute Aim Challenge</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;width:100vw;height:100vh}video{display:none}</style>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+</head><body><canvas id="c" width="1280" height="720"></canvas><video id="v" playsinline muted></video>
+<script>
+"use strict";
+const W=1280,H=720,PA={x:34,y:140,w:920,h:500},LIMIT=15,ROUND=300; // 5-minute round
+const WHITE=[240,249,255],MUTED=[130,157,188],CYAN=[0,225,255],CYANP=[150,249,255],ORANGE=[255,139,35],ORANGEP=[255,203,122],PINK=[255,55,173],VIOLET=[155,105,255],GOLD=[255,216,72],GREEN=[83,255,180],RED=[255,78,105];
+const rgb=c=>`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`,sc=(c,f)=>[c[0]*f,c[1]*f,c[2]*f],clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,rf=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),vid=document.getElementById('v');
+const FF='Bahnschrift,Arial,"DejaVu Sans",sans-serif',F={tiny:`13px ${FF}`,small:`16px ${FF}`,med:`bold 22px ${FF}`,large:`bold 34px ${FF}`,title:`bold 58px ${FF}`,huge:`bold 80px ${FF}`,score:`bold 42px ${FF}`};
+
+/* ---------- resolution-independent rendering ---------- */
+let R=1,SR=1,OX=0,OY=0,rt,BG;
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w*SR);c.height=Math.ceil(h*SR);c.getContext('2d').setTransform(SR,0,0,SR,0,0);return c};
+function layout(){const d=window.devicePixelRatio||1;cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d);R=Math.max(.75,Math.min(3,Math.min(cv.width/W,cv.height/H)));OX=(cv.width-W*R)/2;OY=(cv.height-H*R)/2}
+function line(x1,y1,x2,y2,col,lw=1,g=ctx){g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.strokeStyle=rgb(col);g.lineWidth=lw;g.stroke()}
+function buildBG(){BG=mk(W,H);const g=BG.getContext('2d'),gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgb(4,7,19)');gr.addColorStop(1,'rgb(8,16,43)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ for(let x=0;x<W;x+=48)line(x,0,x,H,[12,27,49],1,g);for(let y=0;y<H;y+=48)line(0,y,W,y,[12,27,49],1,g);
+ [[18,18,1,1],[W-18,18,-1,1],[18,H-18,1,-1],[W-18,H-18,-1,-1]].forEach(([x,y,sx,sy])=>{line(x,y,x+sx*38,y,[0,91,122],2,g);line(x,y,x,y+sy*38,[0,91,122],2,g)})}
+layout();SR=R;buildBG();
+addEventListener('resize',()=>{layout();clearTimeout(rt);rt=setTimeout(()=>{SR=R;buildBG()},150)});
+
+/* ---------- draw helpers ---------- */
+function text(t,font,col,x,y,al='left',bl='top',shadow=false){ctx.font=font;ctx.textAlign=al;ctx.textBaseline=bl;if(shadow){ctx.fillStyle='#000';ctx.fillText(t,x+2,y+3)}ctx.fillStyle=rgb(col);ctx.fillText(t,x,y)}
+function rr(x,y,w,h,r,fill,stroke,lw=1){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=rgb(fill);ctx.fill()}if(stroke){ctx.strokeStyle=rgb(stroke);ctx.lineWidth=lw;ctx.stroke()}}
+function circ(x,y,r,fill,stroke,lw=1){ctx.beginPath();ctx.arc(x,y,Math.max(.5,r),0,7);if(fill){ctx.fillStyle=rgb(fill);ctx.fill()}if(stroke){ctx.strokeStyle=rgb(stroke);ctx.lineWidth=lw;ctx.stroke()}}
+function glow(x,y,r,col,k=1){for(const [s,f] of [[2.5,.045],[2,.075],[1.6,.12],[1.28,.2],[1,.42]])circ(x,y,r*s,sc(col,Math.min(1,f*k)))}
+function panel(x,y,w,h,acc=CYAN,fill=[8,17,36],r=16){rr(x,y,w,h,r,fill,[25,54,81]);line(x+18,y+2,Math.min(x+w-18,x+105),y+2,acc,3)}
+
+/* ---------- effects ---------- */
+const stars=Array.from({length:105},()=>({x:rf(0,W),y:rf(0,H),sp:rf(8,34),r:pick([1,1,1,2]),ph:rf(0,6.28)}));
+let targets=[],parts=[],rings=[],labels=[];
+const burst=(x,y,c,n)=>{for(let i=0;i<n;i++){const a=rf(0,6.28),s=rf(65,290),l=rf(.25,.75);parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,c,l,m:l,r:rf(2,4.5)})}};
+const TYPES={standard:{c:CYAN,p:10,r:28,hp:1},swift:{c:VIOLET,p:20,r:22,hp:1},gold:{c:GOLD,p:35,r:24,hp:1},armored:{c:ORANGE,p:30,r:33,hp:2}};
+function newTarget(diff,existing){const roll=Math.random(),kind=roll<.6?'standard':roll<.79?'swift':roll<.94?'gold':'armored',sp=TYPES[kind],t={kind,c:sp.c,points:sp.p,r:sp.r,hp:sp.hp,maxHp:sp.hp,ph:rf(0,6.28),rot:rf(0,6.28),pp:rf(0,6.28)};
+ let s=rf(90,165)*diff;if(kind==='swift')s*=1.42;const a=rf(0,6.28);t.vx=Math.cos(a)*s;t.vy=Math.sin(a)*s;
+ for(let i=0;i<12;i++){t.x=rf(PA.x+65,PA.x+PA.w-65);t.y=rf(PA.y+45,PA.y+PA.h-45);if(!existing.length||existing.every(o=>Math.hypot(t.x-o.x,t.y-o.y)>t.r+o.r+35))break}
+ return t}
+function updTarget(t,dt,diff){t.ph+=dt*(t.kind==='swift'?2.4:1.2);t.rot+=dt*(t.kind==='gold'?-1.5:1);t.pp+=dt*4;
+ t.vx+=Math.sin(t.ph*1.3)*13*dt*diff;t.vy+=Math.cos(t.ph*1.1)*13*dt*diff;
+ const mx=(t.kind==='swift'?235:185)*diff,sp=Math.hypot(t.vx,t.vy);if(sp>mx){t.vx*=mx/sp;t.vy*=mx/sp}
+ t.x+=t.vx*dt;t.y+=t.vy*dt;const l=PA.x+t.r+14,r=PA.x+PA.w-t.r-14,tp=PA.y+t.r+12,b=PA.y+PA.h-t.r-12;
+ if(t.x<l){t.x=l;t.vx=Math.abs(t.vx)}else if(t.x>r){t.x=r;t.vx=-Math.abs(t.vx)}
+ if(t.y<tp){t.y=tp;t.vy=Math.abs(t.vy)}else if(t.y>b){t.y=b;t.vy=-Math.abs(t.vy)}}
+function drawTarget(t){const cx=t.x|0,cy=t.y|0,r=Math.max(8,t.r*(1+.075*Math.sin(t.pp))|0),c=t.c;
+ glow(cx,cy,r,c,.9);circ(cx,cy,r+9,null,c,2);circ(cx,cy,r+15,null,[170,205,230],1);circ(cx,cy,r-3,[5,12,27]);circ(cx,cy,r-4,null,c,2);circ(cx,cy,Math.max(4,r/3|0),null,[220,244,255],1);circ(cx,cy,4,c);
+ for(let i=0;i<4;i++){const a=t.rot+i*Math.PI/2;line(cx+Math.cos(a)*(r+3),cy+Math.sin(a)*(r+3),cx+Math.cos(a)*(r+12),cy+Math.sin(a)*(r+12),c,3)}
+ for(let i=0;i<3;i++){const a=-t.rot*1.8+i*6.2832/3;circ(cx+Math.cos(a)*(r+18)|0,cy+Math.sin(a)*(r+18)|0,2,c)}
+ if(t.maxHp>1)for(let i=0;i<t.hp;i++)circ(cx-5+i*10,cy+r+22,3,ORANGEP)}
+
+/* ---------- hand tracking (MediaPipe Hands in the browser) ---------- */
+const cam={ok:false,lm:null,aim:null,pinch:false,status:'STARTING CAMERA...'};
+let mouse={x:W/2,y:H/2};
+async function initCamera(){
+ try{vid.srcObject=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480}});await vid.play();cam.ok=true}catch(e){console.warn(e);cam.status='OFFLINE';return}
+ if(typeof Hands==='undefined'){cam.ok=false;cam.status='OFFLINE';return}
+ const hands=new Hands({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/${f}`});
+ hands.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.62,minTrackingConfidence:.58});
+ hands.onResults(r=>{const l=r.multiHandLandmarks&&r.multiHandLandmarks[0];cam.lm=l||null;let pinching=false;
+  if(l){const i=l[8],t=l[4],w=vid.videoWidth||640,h=vid.videoHeight||480;
+   cam.aim={x:lerp(PA.x,PA.x+PA.w,clamp(1-i.x,0,1)),y:lerp(PA.y,PA.y+PA.h,clamp(i.y,0,1))};
+   pinching=Math.hypot((i.x-t.x)*w,(i.y-t.y)*h)<(cam.pinch?52:38)}else cam.aim=null;
+  const edge=pinching&&!cam.pinch;cam.pinch=pinching;
+  if(edge&&G.state==='playing'&&cam.aim)fire(cam.aim.x,cam.aim.y,performance.now()/1000)});
+ (async function loop(){try{if(vid.readyState>=2)await hands.send({image:vid})}catch(e){}requestAnimationFrame(loop)})();
+}
+initCamera();
+const aimPos=()=>cam.ok&&cam.aim?cam.aim:mouse;
+
+/* ---------- game logic ---------- */
+const G={state:'menu',cdEnd:0,start:0,remaining:ROUND,score:0,shots:0,hits:0,combo:0,best:0,newBest:false,nextSpawn:0,lastShot:-10,flashUntil:0,flashPos:{x:0,y:0},flash:0,flashC:CYAN,shakeUntil:0,trail:[]};
+try{G.best=Math.max(0,parseInt(localStorage.getItem('kavs_neon_range_best'))||0)}catch(e){}
+function startRound(){G.score=G.shots=G.hits=G.combo=0;G.newBest=false;targets=[];parts=[];rings=[];labels=[];G.trail=[];G.lastShot=-10;
+ for(let i=0;i<10;i++)targets.push(newTarget(1,targets));G.state='countdown';G.cdEnd=performance.now()/1000+3.2;G.remaining=ROUND}
+function finish(){G.state='game_over';G.newBest=G.score>G.best;if(G.newBest){G.best=G.score;try{localStorage.setItem('kavs_neon_range_best',G.best)}catch(e){}}}
+function fire(px,py,now){if(now-G.lastShot<.24)return;G.lastShot=now;const x=clamp(px,PA.x,PA.x+PA.w),y=clamp(py,PA.y,PA.y+PA.h);
+ G.shots++;G.flashUntil=now+.09;G.flashPos={x,y};rings.push({x,y,c:ORANGE,l:.24,m:.24,r:6,hit:false});
+ let best=null,bd=1e9;for(const t of targets){const d=Math.hypot(t.x-x,t.y-y);if(d<=t.r+28&&d<bd){bd=d;best=t}}
+ if(best){const t=best;G.hits++;G.combo++;let p=t.points;
+  if(G.combo>=5&&G.combo%5===0){p+=25;labels.push({x:t.x,y:t.y-t.r-18,t:'COMBO +25!',c:GOLD,l:.8,m:.8});G.flashC=GOLD;G.flash=Math.max(G.flash,.16)}else{G.flashC=t.c;G.flash=Math.max(G.flash,.07)}
+  t.hp--;G.score+=p;labels.push({x:t.x,y:t.y-t.r-10,t:'+'+p,c:t.c,l:.8,m:.8});burst(t.x,t.y,t.c,t.hp<=0?24:10);
+  rings.push({x:t.x,y:t.y,c:t.c,l:.4,m:.4,r:t.r*.45,hit:true});G.shakeUntil=now+.1;if(t.hp<=0)targets.splice(targets.indexOf(t),1)}
+ else{G.combo=0;labels.push({x,y:y-20,t:'MISS',c:MUTED,l:.42,m:.42})}}
+function update(dt,now){
+ stars.forEach(s=>{s.y+=s.sp*dt;s.ph+=dt*2.5;if(s.y>H+4){s.x=rf(0,W);s.y=-4;s.sp=rf(8,34)}});
+ if(G.state==='countdown'&&now>=G.cdEnd){G.state='playing';G.start=now;G.nextSpawn=now+.45}
+ if(G.state==='playing'){const el=now-G.start;G.remaining=Math.max(0,ROUND-Math.floor(el));const diff=1+Math.min(.9,el/ROUND*.9);
+  targets.forEach(t=>updTarget(t,dt,diff));
+  const iv=Math.max(.42,.92-el/ROUND*.34);if(now>=G.nextSpawn&&targets.length<LIMIT){targets.push(newTarget(diff,targets));G.nextSpawn=now+iv*rf(.78,1.18)}
+  const a=aimPos();G.trail.push({x:a.x,y:a.y});if(G.trail.length>8)G.trail.shift();
+  if(G.remaining<=0)finish()}
+ parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;const d=Math.max(0,1-2*dt);p.vx*=d;p.vy*=d;p.l-=dt});parts=parts.filter(p=>p.l>0);
+ rings.forEach(r=>{r.l-=dt;r.r+=190*dt});rings=rings.filter(r=>r.l>0);
+ labels.forEach(l=>{l.y-=48*dt;l.l-=dt});labels=labels.filter(l=>l.l>0);G.flash=Math.max(0,G.flash-dt)}
+
+/* ---------- rendering ---------- */
+function drawPlay(now){
+ rr(PA.x,PA.y,PA.w,PA.h,20,[5,14,31],[22,74,103]);rr(PA.x+5,PA.y+5,PA.w-10,PA.h-10,16,null,[0,117,153]);
+ ctx.fillStyle='rgba(0,190,225,.125)';ctx.fillRect(PA.x+2,PA.y+(now*52)%PA.h,PA.w-4,3);
+ targets.forEach(drawTarget);
+ rings.forEach(r=>{const f=clamp(r.l/r.m,0,1),c=sc(r.c,f);circ(r.x|0,r.y|0,r.r,null,c,2);if(r.hit)circ(r.x|0,r.y|0,Math.max(2,r.r*.65),null,c,1)});
+ parts.forEach(p=>{const f=clamp(p.l/p.m,0,1);circ(p.x|0,p.y|0,Math.max(1,p.r*f+.8),sc(p.c,f))});
+ labels.forEach(l=>text(l.t,F.small,sc(l.c,clamp(l.l/l.m,0,1)),l.x,l.y,'center','middle',true));
+ if(G.state==='playing'){const a=aimPos();
+  for(let i=1;i<G.trail.length;i++){const f=i/G.trail.length;line(G.trail[i-1].x,G.trail[i-1].y,G.trail[i].x,G.trail[i].y,[0,75+110*f,115+130*f],Math.max(1,1+3*f|0))}
+  const ax=a.x|0,ay=a.y|0;glow(ax,ay,7,ORANGE,.75);circ(ax,ay,17,null,ORANGEP,1);circ(ax,ay,4,WHITE);
+  line(ax-27,ay,ax-10,ay,ORANGE,2);line(ax+10,ay,ax+27,ay,ORANGE,2);line(ax,ay-27,ax,ay-10,ORANGE,2);line(ax,ay+10,ax,ay+27,ORANGE,2);circ(ax,ay,29,null,ORANGE,1)}
+ if(now<G.flashUntil){circ(G.flashPos.x|0,G.flashPos.y|0,34,null,ORANGEP,2);circ(G.flashPos.x|0,G.flashPos.y|0,10,null,WHITE,1)}
+ text('INDEX TIP 8 = AIM',F.tiny,CYAN,PA.x+18,PA.y+PA.h-27);text('PINCH THUMB + INDEX = FIRE',F.tiny,ORANGE,PA.x+PA.w-18,PA.y+PA.h-27,'right')}
+function drawCamera(){const x=976,y=150;let st,c;
+ if(!cam.ok){st='CAMERA OFFLINE  •  MOUSE MODE';c=ORANGE}else if(!cam.lm){st='SHOW YOUR HAND';c=GOLD}else{st='HAND TRACKING ACTIVE';c=GREEN}
+ panel(x,y,270,260,c,[7,17,34],15);text('LIVE CAMERA FEED',F.small,WHITE,x+13,y+12);
+ const px=x+15,py=y+43,pw=240,ph=180;rr(px,py,pw,ph,9,[2,8,19]);
+ if(cam.ok&&vid.readyState>=2){ctx.save();ctx.beginPath();ctx.roundRect(px,py,pw,ph,9);ctx.clip();ctx.translate(px+pw,py);ctx.scale(-1,1);ctx.drawImage(vid,0,0,pw,ph);ctx.restore();
+  if(cam.lm){ctx.strokeStyle='rgba(0,255,0,.9)';ctx.lineWidth=1.5;ctx.beginPath();(window.HAND_CONNECTIONS||[]).forEach(([a,b])=>{ctx.moveTo(px+(1-cam.lm[a].x)*pw,py+cam.lm[a].y*ph);ctx.lineTo(px+(1-cam.lm[b].x)*pw,py+cam.lm[b].y*ph)});ctx.stroke();cam.lm.forEach(l=>circ(px+(1-l.x)*pw,py+l.y*ph,2,[255,40,40]))}}
+ else{text(cam.ok?'STARTING CAMERA...':'CAMERA NOT AVAILABLE',F.tiny,MUTED,px+pw/2,py+ph/2-30,'center','middle');
+  const cx=px+pw/2,cy=py+ph/2;rr(cx-22,cy-13,34,26,5,null,[39,72,96],2);circ(cx-5,cy,7,null,[39,72,96],2);ctx.beginPath();ctx.moveTo(cx+12,cy-7);ctx.lineTo(cx+29,cy-13);ctx.lineTo(cx+29,cy+13);ctx.lineTo(cx+12,cy+7);ctx.closePath();ctx.strokeStyle=rgb([39,72,96]);ctx.lineWidth=2;ctx.stroke()}
+ rr(px,py,pw,ph,9,null,c,2);circ(x+18,y+242,4,c);text(st,F.tiny,c,x+30,y+242,'left','middle')}
+function drawHow(){const x=976,y=424;panel(x,y,270,232,ORANGE,[7,17,34],15);text('HOW TO PLAY',F.med,WHITE,x+14,y+12);
+ [['1','Stand where the webcam can see you'],['2','Move INDEX TIP (8) to aim'],['3','Pinch THUMB (4) + INDEX (8)'],['4','Release the pinch, then fire again']].forEach(([n,t],i)=>{text(n,F.tiny,ORANGE,x+15,y+45+i*21);text(t,F.tiny,CYANP,x+34,y+45+i*21)});
+ line(x+14,y+132,x+256,y+132,[31,66,91]);text('TARGET POINTS',F.tiny,GOLD,x+14,y+141);
+ [[CYAN,20,169,'+10',31],[VIOLET,91,169,'+20',102],[GOLD,160,169,'+35',171]].forEach(([c,cx,cy,t,tx])=>{circ(x+cx,y+cy,5,c);text(t,F.tiny,WHITE,x+tx,y+162)});
+ circ(x+20,y+192,5,ORANGE);text('+30  (2 HITS)',F.tiny,WHITE,x+31,y+185);text('5-hit streak = +25 BONUS',F.tiny,GOLD,x+14,y+207)}
+function draw(now){
+ ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
+ let sx=0,sy=0;if(now<G.shakeUntil){sx=Math.round(rf(-2,2));sy=Math.round(rf(-2,2))}
+ ctx.setTransform(R,0,0,R,OX+sx*R,OY+sy*R);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ ctx.drawImage(BG,0,0,W,H);
+ stars.forEach(s=>{const p=.45+.55*(.5+.5*Math.sin(s.ph));circ(s.x|0,s.y|0,s.r,[25*p,100*p,145*p])});
+ for(let i=0;i<3;i++)circ(W/2,370,180+i*72,null,[8,35,59],1);
+ text("KAVS' ARCADE",F.small,ORANGE,36,24);text('NEON RANGE',F.title,WHITE,W/2,20,'center','top',true);text('5-MINUTE AIM CHALLENGE',F.tiny,MUTED,W/2,82,'center');line(30,116,W-30,116,[27,59,86]);
+ // HUD
+ panel(34,28,210,76,CYAN,[7,18,37],13);text('SCORE',F.tiny,MUTED,49,38);text(G.score.toLocaleString('en-US'),F.score,CYANP,48,56);
+ panel(W-258,28,224,76,ORANGE,[7,18,37],13);const acc=G.shots?G.hits/G.shots*100:0;
+ text('HITS  '+String(G.hits).padStart(3,'0'),F.small,WHITE,W-244,40);text('ACCURACY  '+acc.toFixed(1).padStart(4,'0')+'%',F.tiny,MUTED,W-244,67);text('COMBO  x'+G.combo,F.tiny,G.combo>=5?GOLD:CYAN,W-244,86);
+ panel(W/2-112,H-64,224,46,GOLD,[8,19,38],12);const m=Math.floor(G.remaining/60),s=G.remaining%60;
+ text(String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'),F.large,G.remaining<=30?RED:GOLD,W/2,H-41,'center','middle');
+ drawPlay(now);text('MADE SKILLFULLY BY KAVAY SINGH',F.tiny,ORANGE,36,674);drawCamera();drawHow();
+ if(G.state==='menu'){ctx.fillStyle='rgba(1,4,15,.69)';ctx.fillRect(0,0,W,H);
+  panel(270,150,740,500,ORANGE,[6,15,34],24);rr(277,157,726,486,19,null,[0,110,148]);
+  text('WELCOME TO',F.med,MUTED,W/2,207,'center','middle');text('NEON RANGE',F.huge,WHITE,W/2,275,'center','middle',true);text('THE 5-MINUTE CARNIVAL AIM CHALLENGE',F.small,ORANGEP,W/2,340,'center','middle');
+  const p=1+.1*Math.sin(now*4);glow(345,285,24*p|0,CYAN,1);glow(935,285,24*p|0,GOLD,1);circ(345,285,8,null,WHITE,1);circ(935,285,8,null,WHITE,1);
+  text('AIM: Move your INDEX FINGERTIP (8)',F.small,CYANP,W/2,390,'center','middle');text('FIRE: Pinch THUMB (4) + INDEX TIP (8)',F.small,ORANGEP,W/2,419,'center','middle');
+  text('Release your pinch before firing again',F.tiny,MUTED,W/2,447,'center','middle');text('Hit moving targets  |  Build combos  |  Beat the high score',F.tiny,MUTED,W/2,473,'center','middle');
+  const dx=5*(.5+.5*Math.sin(now*4)),bx=480-dx/2,by=508.5,bw=320+dx,bh=69;
+  rr(bx-6,by-6,bw+12,bh+12,17,[105,48,8]);rr(bx,by,bw,bh,13,ORANGE,ORANGEP,2);text('START CHALLENGE',F.med,[27,17,12],W/2,543,'center','middle');
+  text('PERSONAL BEST  '+G.best.toLocaleString('en-US'),F.tiny,GOLD,W/2,601,'center','middle');text('MOUSE + CLICK ALSO WORK  •  F11 FULLSCREEN',F.tiny,MUTED,W/2,625,'center','middle')}
+ else if(G.state==='countdown'){const rem=Math.max(0,G.cdEnd-now),n=Math.max(1,Math.ceil(rem)),go=rem<=.18,lab=go?'GO!':String(n),c=go?GREEN:n===1?ORANGE:CYAN;
+  text('GET READY!',F.large,WHITE,W/2,285,'center','middle',true);glow(W/2,405,75,c,1.1);text(lab,F.huge,c,W/2,395,'center','middle',true);text('FIND YOUR TARGETS  •  GET YOUR AIM READY',F.small,MUTED,W/2,500,'center','middle')}
+ else if(G.state==='game_over'){ctx.fillStyle='rgba(1,4,15,.804)';ctx.fillRect(0,0,W,H);
+  panel(330,145,620,500,GOLD,[7,16,35],23);rr(337,152,606,486,18,null,[93,66,21]);
+  text('CHALLENGE COMPLETE',F.large,GOLD,W/2,210,'center','middle');text(G.score.toLocaleString('en-US'),F.huge,WHITE,W/2,300,'center','middle',true);text('FINAL SCORE',F.tiny,MUTED,W/2,359,'center','middle');
+  text(`HITS  ${G.hits}     SHOTS  ${G.shots}     ACCURACY  ${acc.toFixed(1)}%`,F.small,CYANP,W/2,411,'center','middle');text('PERSONAL BEST  '+G.best.toLocaleString('en-US'),F.small,GOLD,W/2,447,'center','middle');
+  text(G.newBest?'NEW PERSONAL BEST!':'GREAT AIM! COME BACK AND BEAT IT!',F.small,ORANGEP,W/2,481,'center','middle');
+  rr(480,548,320,62,12,ORANGE,ORANGEP,2);text('PLAY AGAIN',F.med,[27,17,12],W/2,579,'center','middle');text('PRESS ENTER OR CLICK TO REPLAY',F.tiny,MUTED,W/2,626,'center','middle')}
+ if(G.flash>0){ctx.globalAlpha=.196*clamp(G.flash/.16,0,1);ctx.fillStyle=rgb(G.flashC);ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
+ if(G.state==='playing'){const a=aimPos();circ(a.x|0,a.y|0,19,null,ORANGEP,1);circ(a.x|0,a.y|0,3,WHITE)}
+}
+
+/* ---------- input & loop ---------- */
+const toGame=e=>{const r=cv.getBoundingClientRect();return{x:((e.clientX-r.left)*cv.width/r.width-OX)/R,y:((e.clientY-r.top)*cv.height/r.height-OY)/R}};
+const inRect=(p,x,y,w,h)=>p.x>=x&&p.x<=x+w&&p.y>=y&&p.y<=y+h;
+addEventListener('keydown',e=>{if(e.key===' ')e.preventDefault();
+ if((e.key===' '||e.key==='Enter')&&(G.state==='menu'||G.state==='game_over'))startRound();else if((e.key==='r'||e.key==='R')&&G.state==='game_over')startRound();
+ if(e.key==='Escape'&&document.fullscreenElement)document.exitFullscreen()});
+cv.addEventListener('mousemove',e=>{mouse=toGame(e)});
+cv.addEventListener('mousedown',e=>{if(e.button!==0)return;mouse=toGame(e);
+ if(G.state==='menu'&&inRect(mouse,480,510,320,66))startRound();else if(G.state==='game_over'&&inRect(mouse,480,548,320,62))startRound();else if(G.state==='playing')fire(mouse.x,mouse.y,performance.now()/1000)});
+let last=performance.now()/1000;
+function frame(t){const now=t/1000,dt=Math.min(now-last,.05);last=now;update(dt,now);draw(now);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>
