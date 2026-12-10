@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="devil-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#180814"/>
+      <stop offset="55%" stop-color="#3b0718"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="devil-glow" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#devil-bg)"/>
+  <rect width="640" height="360" fill="url(#devil-glow)"/>
+  <!-- Handcam reticle rings -->
+  <circle cx="320" cy="158" r="96" fill="none" stroke="#f43f5e" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 8"/>
+  <circle cx="320" cy="158" r="74" fill="none" stroke="#fda4af" stroke-opacity="0.28" stroke-width="1.5"/>
+  <!-- Devil horns -->
+  <path d="M262 128 C242 94, 248 64, 272 52 C266 78, 276 98, 294 114 Z" fill="#e11d48"/>
+  <path d="M378 128 C398 94, 392 64, 368 52 C374 78, 364 98, 346 114 Z" fill="#e11d48"/>
+  <!-- Devil silhouette head -->
+  <circle cx="320" cy="158" r="56" fill="#be123c" stroke="#fda4af" stroke-width="3"/>
+  <!-- Glowing eyes -->
+  <polygon points="286,146 310,154 292,165" fill="#fef08a"/>
+  <polygon points="354,146 330,154 348,165" fill="#fef08a"/>
+  <!-- Wicked grin -->
+  <path d="M292 182 Q320 202 348 182" fill="none" stroke="#fef08a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Corner HUD brackets -->
+  <path d="M180 76 L160 76 L160 96 M460 76 L480 76 L480 96 M160 220 L160 240 L180 240 M480 220 L480 240 L460 240" fill="none" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+  <text x="320" y="308" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="28" font-weight="800" letter-spacing="1" text-anchor="middle">HANDCAM DEVIL SURVIOUR</text>
+</svg>
