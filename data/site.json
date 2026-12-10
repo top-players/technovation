@@ -1,0 +1,21 @@
+{
+  "platformName": "TECHNOVATION",
+  "platformDescription": "TECHNOVATION is a curated, static-file web gaming platform built for instant browser play across arcade, racing, and hand-tracking experiences. Zero installs required—launch directly in your browser with keyboard, mouse, or webcam controls.",
+  "developer": {
+    "initials": "DS",
+    "avatar": "",
+    "name": "Daksh Kumar Saini",
+    "role": "Founder & Lead Developer, TECHNOVATION Platform",
+    "class": "Class 12th, C-1",
+    "bio": "Passionate student developer focused on building fast, accessible web experiences and interactive browser interfaces. Designed and engineered the TECHNOVATION platform architecture from the ground up.",
+    "skills": ["HTML5", "CSS3", "JavaScript", "Game Development", "UI/UX"],
+    "links": {
+      "github": "",
+      "linkedin": "",
+      "email": ""
+    }
+  },
+  "builtWith": ["HTML5", "CSS3", "Vanilla JS", "Canvas"],
+  "studentNote": "Student projects built for instant browser play.",
+  "disclaimer": "Super Mario is a trademark of Nintendo. This is an independent student project inspired by its style and is not affiliated with or endorsed by Nintendo."
+}

@@ -4,65 +4,120 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Play Game — TECHNOVATION</title>
+  <meta name="description" content="Play browser games directly inside TECHNOVATION's immersive theater player." />
+  <meta property="og:title" content="TECHNOVATION Game Player" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#070913" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' fill='%23070913' font-family='system-ui,sans-serif' font-size='34' font-weight='800' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles/main.css" />
 </head>
-<body>
-  <header class="site-header">
+<body class="page-entering">
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
+
+  <div id="protocol-banner" class="protocol-banner hidden" role="alert">
+    <strong>HTTP Server Required:</strong> Opening via <code>file://</code> blocks <code>fetch('data/games.json')</code>. Run <code>python -m http.server 8080</code> and open <code>http://localhost:8080</code>.
+  </div>
+
+  <header id="site-header" class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand">TECHNOVATION</a>
-      <nav aria-label="Primary navigation">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>TECHNOVATION</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
         <a href="index.html" class="nav-link">&larr; Back to Games</a>
+        <div id="hook-accounts-slot" class="hook-slot" data-hook="accounts"></div>
       </nav>
     </div>
   </header>
 
   <main class="container game-page">
-    <div class="game-header">
-      <h1 id="game-title">Loading Game...</h1>
-      <button id="fullscreen-btn" class="btn btn-secondary" type="button" disabled>
-        Fullscreen
-      </button>
+    <div class="player-topbar">
+      <div class="player-title-group">
+        <h1 id="game-title">Loading Game...</h1>
+        <span id="game-category-pill" class="game-category-badge hidden"></span>
+      </div>
+
+      <div class="player-controls-bar" role="toolbar" aria-label="Player controls">
+        <button id="restart-btn" class="btn btn-secondary btn-sm" type="button" disabled>Restart</button>
+        <button id="mute-btn" class="btn btn-secondary btn-sm" type="button" aria-pressed="false" disabled>Mute</button>
+        <button id="theater-btn" class="btn btn-secondary btn-sm" type="button" aria-pressed="false">Theater Mode</button>
+        <button id="fullscreen-btn" class="btn btn-primary btn-sm" type="button" disabled>Fullscreen</button>
+      </div>
     </div>
 
     <div id="game-stage" class="game-stage">
       <div id="game-loading" class="game-overlay" role="status" aria-live="polite">
-        <div class="spinner" aria-hidden="true"></div>
-        <p>Loading game...</p>
+        <p id="loading-label">Launching game...</p>
+        <div class="loader-progress" aria-hidden="true">
+          <div class="loader-progress-bar"></div>
+        </div>
       </div>
+
       <div id="game-error" class="game-overlay hidden" role="alert">
-        <p id="game-error-msg">Unable to load this game.</p>
-        <a href="index.html" class="btn btn-primary">Return Home</a>
+        <h2 id="game-error-title">Unable to Load Game</h2>
+        <p id="game-error-msg">This game could not be loaded.</p>
+        <div class="hero-actions">
+          <button id="retry-btn" class="btn btn-primary" type="button">Retry</button>
+          <a href="index.html" class="btn btn-secondary">Back to Games</a>
+        </div>
       </div>
+
       <iframe
         id="game-frame"
         title="Game viewport"
-        allow="fullscreen; gamepad"
+        allow="fullscreen; gamepad; camera; microphone"
         loading="eager"
       ></iframe>
     </div>
 
-    <section class="game-info" aria-labelledby="info-heading">
-      <h2 id="info-heading" class="visually-hidden">Game Description</h2>
-      <p id="game-description"></p>
-      <p class="input-hint">Tip: Click inside the game frame to capture keyboard or gamepad input.</p>
-      <!-- Future extension: Add In-Game Purchases / Leaderboard / Analytics hooks here -->
-    </section>
+    <div class="player-details-grid">
+      <section class="panel" aria-labelledby="info-heading">
+        <h2 id="info-heading">About This Game</h2>
+        <p id="game-description"></p>
+        <div id="game-tags" class="game-tags" style="margin-top: 0.75rem;"></div>
+        <p class="input-hint">Tip: Click directly inside the game viewport to capture keyboard or gamepad input.</p>
+        <p id="mute-hint" class="input-hint hidden"></p>
+        <div id="hook-leaderboard-slot" class="hook-slot" data-hook="leaderboard"></div>
+      </section>
 
-    <section class="game-credits" aria-label="Game Credits">
-      <h2>Credits</h2>
-      <dl id="credits-list" class="credits-list"></dl>
-      <p id="game-disclaimer" class="disclaimer hidden">
-        Super Mario is a trademark of Nintendo. This is an independent student project inspired by its style and is not affiliated with or endorsed by Nintendo.
-      </p>
+      <aside class="panel" aria-label="Controls and Credits">
+        <h2>Controls Guide</h2>
+        <ul id="controls-guide" class="controls-guide"></ul>
+
+        <h2 style="margin-top: 1.5rem;">Credits</h2>
+        <dl id="credits-list" class="credits-list"></dl>
+        <p id="game-disclaimer" class="disclaimer hidden"></p>
+      </aside>
+    </div>
+
+    <section class="recommended-section" aria-labelledby="more-games-heading">
+      <h2 id="more-games-heading" class="section-title">More Games</h2>
+      <div id="recommended-grid" class="games-grid" role="list"></div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 TECHNOVATION. Built for instant browser play.</p>
+    <div class="container footer-inner">
+      <p id="footer-copy">&copy; 2026 TECHNOVATION &middot; Platform by Daksh Kumar Saini (Class 12th, C-1)</p>
+      <div class="footer-links">
+        <a href="index.html">Games</a>
+        <a href="index.html#about">About &amp; Credits</a>
+      </div>
     </div>
+    <div id="hook-analytics-slot" class="hook-slot" data-hook="analytics"></div>
   </footer>
 
-  <script src="scripts/game.js"></script>
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('protocol-banner').classList.remove('hidden');
+    }
+  </script>
+  <script type="module" src="scripts/game.js"></script>
 </body>
 </html>

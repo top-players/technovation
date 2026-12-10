@@ -5,32 +5,102 @@
     "inspiredBy": "Super Mario",
     "developer": "Tamanna Prakash",
     "class": "Class X-A",
-    "description": "A Super Mario-inspired platformer. Run, jump, and collect coins!",
+    "category": "Platformer",
+    "tags": ["Retro", "Action", "Keyboard"],
+    "featured": true,
+    "description": "A Super Mario-inspired platformer. Run across classic stages, stomp enemies, and collect coins!",
     "thumbnail": "games/super-mario/thumbnail.svg",
+    "banner": "games/super-mario/thumbnail.svg",
     "entry": "https://top-players.github.io/super-mario-/",
     "width": 800,
-    "height": 600
+    "height": 600,
+    "accentColor": "#ef4444",
+    "addedOn": "2026-12-08",
+    "controls": [
+      { "key": "Arrow Keys / A D", "action": "Move Left & Right" },
+      { "key": "Space / W / Up", "action": "Jump" },
+      { "key": "Shift", "action": "Sprint / Fireball" }
+    ],
+    "credits": [
+      { "role": "Developer", "name": "Tamanna Prakash" },
+      { "role": "Class", "name": "Class X-A" }
+    ],
+    "disclaimer": "Super Mario is a trademark of Nintendo. This is an independent student project inspired by its style and is not affiliated with or endorsed by Nintendo."
   },
   {
     "title": "Highway Runner",
     "slug": "highway-runner",
     "developer": "Tamanna Prakash",
     "class": "Class X-A",
-    "description": "Dodge traffic and race down the highway at high speed.",
+    "category": "Racing",
+    "tags": ["Arcade", "Endless", "Keyboard"],
+    "featured": true,
+    "description": "Dodge oncoming traffic, weave between lanes, and race down the neon highway at high speed.",
     "thumbnail": "games/highway-runner/thumbnail.svg",
+    "banner": "games/highway-runner/thumbnail.svg",
     "entry": "https://top-players.github.io/Highway-Runner/",
     "width": 800,
-    "height": 600
+    "height": 600,
+    "accentColor": "#06b6d4",
+    "addedOn": "2026-12-08",
+    "controls": [
+      { "key": "Left / Right / A D", "action": "Steer Lane" },
+      { "key": "Up / Down / W S", "action": "Accelerate / Brake" },
+      { "key": "Space", "action": "Boost / Restart" }
+    ],
+    "credits": [
+      { "role": "Developer", "name": "Tamanna Prakash" },
+      { "role": "Class", "name": "Class X-A" }
+    ],
+    "disclaimer": null
   },
   {
     "title": "Handcam Table Tennis",
     "slug": "handcam-table-tennis",
     "developer": "Kavay Singh",
     "class": "Class X-A",
-    "description": "Play table tennis using hand-tracking camera controls.",
+    "category": "Sports",
+    "tags": ["Handcam", "Webcam", "Motion"],
+    "featured": false,
+    "description": "Play fast-paced table tennis rallies using real-time hand-tracking camera controls.",
     "thumbnail": "",
+    "banner": "",
     "entry": "",
     "width": 800,
-    "height": 600
+    "height": 600,
+    "accentColor": "#8b5cf6",
+    "addedOn": "2026-12-09",
+    "controls": [
+      { "key": "Webcam Hand", "action": "Move Paddle" },
+      { "key": "Mouse", "action": "Fallback Paddle Control" }
+    ],
+    "credits": [
+      { "role": "Developer", "name": "Kavay Singh" },
+      { "role": "Class", "name": "Class X-A" }
+    ],
+    "disclaimer": null
+  },
+  {
+    "title": "Handcam Devil Surviour",
+    "slug": "handcam-devil-surviour",
+    "developer": "",
+    "class": "",
+    "category": "Action",
+    "tags": ["Handcam", "Survival", "Webcam"],
+    "featured": false,
+    "description": "Survive relentless waves of devils using real-time hand-tracking camera controls.",
+    "thumbnail": "",
+    "banner": "",
+    "entry": "",
+    "width": 800,
+    "height": 600,
+    "accentColor": "#f43f5e",
+    "addedOn": "2026-12-10",
+    "controls": [
+      { "key": "Webcam Hand", "action": "Aim & Dodge" },
+      { "key": "Mouse / Touch", "action": "Fallback Control" }
+    ],
+    "credits": [],
+    "disclaimer": null
   }
 ]

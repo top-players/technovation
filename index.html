@@ -3,23 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TECHNOVATION — Browser Gaming Platform</title>
+  <title>TECHNOVATION — Instant Browser Gaming Platform</title>
+  <meta name="description" content="TECHNOVATION is a curated instant-play browser gaming platform showcasing student-built games across Platformer, Racing, Sports, and Handcam Action." />
+  <meta property="og:title" content="TECHNOVATION — Browser Gaming Platform" />
+  <meta property="og:description" content="Play student-built browser games instantly with keyboard, mouse, and handcam controls." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#070913" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' fill='%23070913' font-family='system-ui,sans-serif' font-size='34' font-weight='800' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles/main.css" />
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">TECHNOVATION</a>
-      <nav aria-label="Primary navigation">
-        <a href="index.html" class="nav-link" aria-current="page">Games</a>
-        <a href="intro.html" class="nav-link">Intro</a>
-        <a href="#about" class="nav-link">About</a>
-        <!-- Future extension: Add User Account / Sign In link here -->
-      </nav>
-    </div>
-  </header>
+<body class="page-entering">
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
 
+  <div id="protocol-banner" class="protocol-banner hidden" role="alert">
+    <strong>HTTP Server Required:</strong> Opening via <code>file://</code> blocks <code>fetch('data/games.json')</code>. Run <code>python -m http.server 8080</code> and open <code>http://localhost:8080</code>.
+  </div>
+
+  <!-- Unified Once-Per-Session Intro Overlay -->
   <div id="intro-overlay" class="intro-overlay hidden" role="dialog" aria-modal="true" aria-label="TECHNOVATION Intro">
+    <canvas id="intro-canvas" class="intro-canvas" aria-hidden="true"></canvas>
     <div class="intro-content">
       <p class="intro-kicker">WELCOME TO</p>
       <h2 class="intro-logo">TECHNOVATION</h2>
@@ -27,53 +34,144 @@
       <div class="intro-progress-track" aria-hidden="true">
         <div class="intro-progress-bar"></div>
       </div>
-      <button id="skip-intro-btn" class="btn btn-primary intro-enter-btn" type="button">
-        Enter Platform &rarr;
+      <button id="skip-intro-btn" class="btn btn-primary intro-skip-btn" type="button">
+        Skip Intro &rarr;
       </button>
     </div>
   </div>
 
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>TECHNOVATION</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link" aria-current="page">Games</a>
+        <button id="replay-intro-btn" class="nav-link" type="button">Intro</button>
+        <div id="hook-accounts-slot" class="hook-slot" data-hook="accounts"></div>
+      </nav>
+    </div>
+  </header>
+
   <main class="container">
     <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">Play Instant Browser Games</h1>
-      <p>Pick a game below and jump straight in. No downloads required.</p>
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <span class="hero-badge">Student Innovation Showcase</span>
+        <h1 id="hero-title" class="hero-title">
+          <span class="text-reveal">Play Next-Gen</span><br />
+          <span class="text-reveal gradient-text">Browser Games</span>
+        </h1>
+        <p class="hero-subtitle">
+          Jump straight into student-crafted arcade, racing, and hand-tracking web games — zero installs, instant fullscreen play.
+        </p>
+        <div class="hero-actions">
+          <a id="hero-play-cta" href="#catalog" class="btn btn-primary">Play Now</a>
+          <a href="#catalog" class="btn btn-secondary">Explore Library</a>
+        </div>
+      </div>
+
+      <aside class="spotlight" aria-label="Featured games spotlight">
+        <div id="spotlight-track" class="spotlight-track"></div>
+        <div class="spotlight-controls">
+          <div id="spotlight-dots" class="spotlight-dots" role="tablist" aria-label="Featured game slides"></div>
+          <div class="spotlight-arrows">
+            <button id="spotlight-prev" class="btn btn-secondary btn-sm" type="button" aria-label="Previous featured game">&larr;</button>
+            <button id="spotlight-next" class="btn btn-secondary btn-sm" type="button" aria-label="Next featured game">&rarr;</button>
+          </div>
+        </div>
+      </aside>
     </section>
 
-    <!-- Future extension: Add Ad Banner / Featured Promotion slot here -->
+    <section class="stats-strip" aria-label="Platform statistics">
+      <div class="stat-card">
+        <div class="stat-value" data-counter="games">0</div>
+        <div class="stat-label">Total Games</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" data-counter="playable">0</div>
+        <div class="stat-label">Playable Now</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" data-counter="categories">0</div>
+        <div class="stat-label">Categories</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" data-counter="creators">0</div>
+        <div class="stat-label">Student Creators</div>
+      </div>
+    </section>
 
-    <section aria-labelledby="games-heading">
-      <h2 id="games-heading" class="section-title">Featured Games</h2>
+    <div id="hook-ads-slot" class="hook-slot" data-hook="ads"></div>
+
+    <section id="catalog" aria-labelledby="games-heading">
+      <div class="catalog-header">
+        <h2 id="games-heading" class="section-title">Game Library</h2>
+        <span id="results-count" class="tag-pill" aria-live="polite">Loading...</span>
+      </div>
+
+      <div class="toolbar" role="search" aria-label="Filter and sort games">
+        <div class="search-wrap">
+          <label for="search-input" class="visually-hidden">Search games</label>
+          <input id="search-input" class="search-input" type="search" placeholder="Search games, tags, or creators..." autocomplete="off" />
+        </div>
+        <div id="filter-chips" class="filter-chips" role="group" aria-label="Filter by category"></div>
+        <label for="sort-select" class="visually-hidden">Sort games</label>
+        <select id="sort-select" class="sort-select">
+          <option value="featured">Sort: Featured</option>
+          <option value="title">Sort: Title (A–Z)</option>
+          <option value="newest">Sort: Newest</option>
+        </select>
+      </div>
+
       <div id="games-grid" class="games-grid" role="list">
-        <p class="status-message">Loading games...</p>
+        <div class="skeleton-card" aria-hidden="true"><div class="skeleton-thumb"></div><div class="skeleton-body"><div class="skeleton-line medium"></div><div class="skeleton-line short"></div></div></div>
+        <div class="skeleton-card" aria-hidden="true"><div class="skeleton-thumb"></div><div class="skeleton-body"><div class="skeleton-line medium"></div><div class="skeleton-line short"></div></div></div>
+        <div class="skeleton-card" aria-hidden="true"><div class="skeleton-thumb"></div><div class="skeleton-body"><div class="skeleton-line medium"></div><div class="skeleton-line short"></div></div></div>
       </div>
     </section>
 
     <section id="about" class="about-section" aria-labelledby="about-title">
-      <h2 id="about-title">About TECHNOVATION</h2>
-      <p>
-        TECHNOVATION is a lightweight, extensible web gaming platform built for instant
-        browser play with keyboard and gamepad support.
-      </p>
-      <dl class="platform-credits-meta" aria-label="Platform developer credit">
-        <dt>Platform Developed by</dt>
-        <dd>Daksh Kumar Saini, Class 12th, C-1</dd>
-      </dl>
+      <div class="about-header">
+        <h2 id="about-title">About TECHNOVATION</h2>
+        <p id="about-platform-desc" class="about-lead">
+          TECHNOVATION is a curated, static-file web gaming platform built for instant browser play across arcade, racing, and hand-tracking experiences.
+        </p>
+      </div>
+
+      <div id="developer-credit-card" class="dev-credit-wrapper reveal-pending" aria-label="Platform developer credit"></div>
+
       <h3 class="about-subheading">Game Credits</h3>
-      <ul id="about-credits" class="about-credits" aria-label="Game developer credits"></ul>
-      <p class="about-student-note">Student projects of Class X-A.</p>
-      <p class="disclaimer">
+      <div id="credits-cards-grid" class="credits-cards-grid" aria-label="Game creators"></div>
+
+      <div id="built-with-strip" class="built-with-strip" aria-label="Built with technologies"></div>
+
+      <p id="about-student-note" class="about-student-note"></p>
+      <p id="about-disclaimer" class="disclaimer">
         Super Mario is a trademark of Nintendo. This is an independent student project inspired by its style and is not affiliated with or endorsed by Nintendo.
       </p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 TECHNOVATION. Built for instant browser play.</p>
-      <!-- Future extension: Add Analytics script & Privacy/Terms links here -->
+    <div class="container footer-inner">
+      <p id="footer-copy">&copy; 2026 TECHNOVATION &middot; Platform by Daksh Kumar Saini (Class 12th, C-1)</p>
+      <div class="footer-links">
+        <a href="#catalog">Games</a>
+        <a href="#about">About &amp; Credits</a>
+        <a href="game.html?game=super-mario">Super Mario</a>
+        <a href="game.html?game=highway-runner">Highway Runner</a>
+      </div>
     </div>
+    <div id="hook-analytics-slot" class="hook-slot" data-hook="analytics"></div>
   </footer>
 
-  <script src="scripts/home.js"></script>
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('protocol-banner').classList.remove('hidden');
+    }
+  </script>
+  <script type="module" src="scripts/home.js"></script>
 </body>
 </html>
