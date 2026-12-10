@@ -25,10 +25,8 @@ A sleek, static-file browser gaming platform built with semantic HTML, CSS desig
 └── games/
     ├── super-mario/
     │   └── thumbnail.svg             # Super Mario-inspired platformer thumbnail
-    ├── highway-runner/
-    │   └── thumbnail.svg             # Highway Runner thumbnail
-    ├── handcam-table-tennis/         # Reserved folder for Handcam Table Tennis assets
-    └── handcam-devil-surviour/       # Reserved folder for Handcam Devil Surviour assets
+    └── highway-runner/
+        └── thumbnail.svg             # Highway Runner thumbnail
 ```
 
 ## Running Locally
