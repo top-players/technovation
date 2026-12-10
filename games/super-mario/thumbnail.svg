@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#1e3a8a"/>
+  <rect y="280" width="640" height="80" fill="#b45309"/>
+  <rect x="255" y="95" width="130" height="75" rx="35" fill="#dc2626"/>
+  <rect x="240" y="150" width="160" height="24" rx="12" fill="#dc2626"/>
+  <circle cx="320" cy="132" r="22" fill="#ffffff"/>
+  <text x="320" y="141" fill="#dc2626" font-family="system-ui, sans-serif" font-size="26" font-weight="900" text-anchor="middle">M</text>
+  <text x="320" y="235" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="32" font-weight="800" text-anchor="middle">SUPER MARIO</text>
+</svg>

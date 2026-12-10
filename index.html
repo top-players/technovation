@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TECHNOVATION — Browser Gaming Platform</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">TECHNOVATION</a>
+      <nav aria-label="Primary navigation">
+        <a href="index.html" class="nav-link" aria-current="page">Games</a>
+        <a href="intro.html" class="nav-link">Intro</a>
+        <a href="#about" class="nav-link">About</a>
+        <!-- Future extension: Add User Account / Sign In link here -->
+      </nav>
+    </div>
+  </header>
+
+  <div id="intro-overlay" class="intro-overlay hidden" role="dialog" aria-modal="true" aria-label="TECHNOVATION Intro">
+    <div class="intro-content">
+      <p class="intro-kicker">WELCOME TO</p>
+      <h2 class="intro-logo">TECHNOVATION</h2>
+      <p class="intro-tagline">Instant Browser Gaming Platform</p>
+      <div class="intro-progress-track" aria-hidden="true">
+        <div class="intro-progress-bar"></div>
+      </div>
+      <button id="skip-intro-btn" class="btn btn-primary intro-enter-btn" type="button">
+        Enter Platform &rarr;
+      </button>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Play Instant Browser Games</h1>
+      <p>Pick a game below and jump straight in. No downloads required.</p>
+    </section>
+
+    <!-- Future extension: Add Ad Banner / Featured Promotion slot here -->
+
+    <section aria-labelledby="games-heading">
+      <h2 id="games-heading" class="section-title">Featured Games</h2>
+      <div id="games-grid" class="games-grid" role="list">
+        <p class="status-message">Loading games...</p>
+      </div>
+    </section>
+
+    <section id="about" class="about-section" aria-labelledby="about-title">
+      <h2 id="about-title">About TECHNOVATION</h2>
+      <p>
+        TECHNOVATION is a lightweight, extensible web gaming platform built for instant
+        browser play with keyboard and gamepad support.
+      </p>
+      <dl class="platform-credits-meta" aria-label="Platform developer credit">
+        <dt>Platform Developed by</dt>
+        <dd>Daksh Kumar Saini, Class 12th, C-1</dd>
+      </dl>
+      <h3 class="about-subheading">Game Credits</h3>
+      <ul id="about-credits" class="about-credits" aria-label="Game developer credits"></ul>
+      <p class="about-student-note">Student projects of Class X-A.</p>
+      <p class="disclaimer">
+        Super Mario is a trademark of Nintendo. This is an independent student project inspired by its style and is not affiliated with or endorsed by Nintendo.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 TECHNOVATION. Built for instant browser play.</p>
+      <!-- Future extension: Add Analytics script & Privacy/Terms links here -->
+    </div>
+  </footer>
+
+  <script src="scripts/home.js"></script>
+</body>
+</html>

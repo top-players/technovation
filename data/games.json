@@ -1,0 +1,36 @@
+[
+  {
+    "title": "Super Mario",
+    "slug": "super-mario",
+    "inspiredBy": "Super Mario",
+    "developer": "Tamanna Prakash",
+    "class": "Class X-A",
+    "description": "A Super Mario-inspired platformer. Run, jump, and collect coins!",
+    "thumbnail": "games/super-mario/thumbnail.svg",
+    "entry": "https://top-players.github.io/super-mario-/",
+    "width": 800,
+    "height": 600
+  },
+  {
+    "title": "Highway Runner",
+    "slug": "highway-runner",
+    "developer": "Tamanna Prakash",
+    "class": "Class X-A",
+    "description": "Dodge traffic and race down the highway at high speed.",
+    "thumbnail": "games/highway-runner/thumbnail.svg",
+    "entry": "https://top-players.github.io/Highway-Runner/",
+    "width": 800,
+    "height": 600
+  },
+  {
+    "title": "Handcam Table Tennis",
+    "slug": "handcam-table-tennis",
+    "developer": "Kavay Singh",
+    "class": "Class X-A",
+    "description": "Play table tennis using hand-tracking camera controls.",
+    "thumbnail": "",
+    "entry": "",
+    "width": 800,
+    "height": 600
+  }
+]

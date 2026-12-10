@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play Game — TECHNOVATION</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">TECHNOVATION</a>
+      <nav aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">&larr; Back to Games</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container game-page">
+    <div class="game-header">
+      <h1 id="game-title">Loading Game...</h1>
+      <button id="fullscreen-btn" class="btn btn-secondary" type="button" disabled>
+        Fullscreen
+      </button>
+    </div>
+
+    <div id="game-stage" class="game-stage">
+      <div id="game-loading" class="game-overlay" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Loading game...</p>
+      </div>
+      <div id="game-error" class="game-overlay hidden" role="alert">
+        <p id="game-error-msg">Unable to load this game.</p>
+        <a href="index.html" class="btn btn-primary">Return Home</a>
+      </div>
+      <iframe
+        id="game-frame"
+        title="Game viewport"
+        allow="fullscreen; gamepad"
+        loading="eager"
+      ></iframe>
+    </div>
+
+    <section class="game-info" aria-labelledby="info-heading">
+      <h2 id="info-heading" class="visually-hidden">Game Description</h2>
+      <p id="game-description"></p>
+      <p class="input-hint">Tip: Click inside the game frame to capture keyboard or gamepad input.</p>
+      <!-- Future extension: Add In-Game Purchases / Leaderboard / Analytics hooks here -->
+    </section>
+
+    <section class="game-credits" aria-label="Game Credits">
+      <h2>Credits</h2>
+      <dl id="credits-list" class="credits-list"></dl>
+      <p id="game-disclaimer" class="disclaimer hidden">
+        Super Mario is a trademark of Nintendo. This is an independent student project inspired by its style and is not affiliated with or endorsed by Nintendo.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 TECHNOVATION. Built for instant browser play.</p>
+    </div>
+  </footer>
+
+  <script src="scripts/game.js"></script>
+</body>
+</html>

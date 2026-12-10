@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#0f172a"/>
+  <polygon points="220,360 285,110 355,110 420,360" fill="#1e293b"/>
+  <line x1="320" y1="125" x2="320" y2="155" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/>
+  <line x1="320" y1="180" x2="320" y2="220" stroke="#fbbf24" stroke-width="7" stroke-linecap="round"/>
+  <line x1="320" y1="248" x2="320" y2="295" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/>
+  <rect x="292" y="255" width="56" height="80" rx="10" fill="#22d3ee"/>
+  <rect x="300" y="268" width="40" height="22" rx="4" fill="#0f172a"/>
+  <text x="320" y="72" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="32" font-weight="800" text-anchor="middle">HIGHWAY RUNNER</text>
+</svg>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome — TECHNOVATION</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body class="intro-body">
+  <main class="intro-screen" aria-label="TECHNOVATION Intro Animation">
+    <div class="intro-content">
+      <p class="intro-kicker">WELCOME TO</p>
+      <h1 class="intro-logo">TECHNOVATION</h1>
+      <p class="intro-tagline">Instant Browser Gaming Platform</p>
+
+      <div class="intro-progress-track" aria-hidden="true">
+        <div class="intro-progress-bar"></div>
+      </div>
+
+      <a href="index.html" id="enter-btn" class="btn btn-primary intro-enter-btn">
+        Enter Platform &rarr;
+      </a>
+    </div>
+  </main>
+
+  <script>
+    sessionStorage.setItem('technovation_intro_seen', '1');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const delay = prefersReduced ? 1000 : 2500;
+    const timer = setTimeout(() => {
+      window.location.href = 'index.html';
+    }, delay);
+
+    document.getElementById('enter-btn').addEventListener('click', () => {
+      clearTimeout(timer);
+    });
+  </script>
+</body>
+</html>
