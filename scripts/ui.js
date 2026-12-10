@@ -96,15 +96,59 @@ export function formatCreditLine(game) {
   return cls ? `Developed by ${dev.name}, ${cls.name}` : `Developed by ${dev.name}`;
 }
 
+export function initThemeToggle() {
+  const THEME_KEY = 'technovation_theme';
+  const btn = document.getElementById('theme-toggle');
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const labels = { light: 'Light', dark: 'Dark', auto: 'Auto' };
+
+  const applyTheme = (mode) => {
+    const resolved = mode === 'auto' ? (mediaQuery.matches ? 'dark' : 'light') : mode;
+    document.documentElement.setAttribute('data-theme', resolved);
+    document.documentElement.setAttribute('data-theme-mode', mode);
+    if (metaTheme) {
+      metaTheme.setAttribute('content', resolved === 'dark' ? '#070913' : '#f7f8fc');
+    }
+    if (btn) {
+      btn.textContent = mode === 'auto' ? `Auto (${resolved === 'dark' ? 'Dark' : 'Light'})` : labels[mode];
+      btn.setAttribute('aria-label', `Theme: ${mode}. Click to switch theme.`);
+      btn.setAttribute('title', `Theme mode: ${mode} (click to cycle Light / Dark / Auto)`);
+    }
+  };
+
+  let currentMode = localStorage.getItem(THEME_KEY) || 'light';
+  if (!['light', 'dark', 'auto'].includes(currentMode)) currentMode = 'light';
+  applyTheme(currentMode);
+
+  mediaQuery.addEventListener('change', () => {
+    if (currentMode === 'auto') applyTheme('auto');
+  });
+
+  if (btn) {
+    const order = ['light', 'dark', 'auto'];
+    btn.addEventListener('click', () => {
+      currentMode = order[(order.indexOf(currentMode) + 1) % order.length];
+      localStorage.setItem(THEME_KEY, currentMode);
+      applyTheme(currentMode);
+    });
+  }
+}
+
 export function initGlobalUI() {
+  initThemeToggle();
+
   // Smooth page enter transition
   requestAnimationFrame(() => {
     document.body.classList.remove('page-entering');
   });
 
-  // Scroll progress & sticky header blur
+  // Scroll progress, sticky header blur, and subtle Apple-style hero parallax
   const progressBar = document.getElementById('scroll-progress-bar');
   const header = document.getElementById('site-header');
+  const heroCopy = document.querySelector('.hero-copy');
+  const heroCanvas = document.getElementById('hero-canvas');
+  const reduceMotion = prefersReducedMotion();
   let ticking = false;
 
   const updateScroll = () => {
@@ -117,6 +161,10 @@ export function initGlobalUI() {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
       progressBar.style.transform = `scaleX(${ratio})`;
+    }
+    if (!reduceMotion && scrollTop < 520) {
+      if (heroCopy) heroCopy.style.transform = `translate3d(0, ${(scrollTop * 0.08).toFixed(1)}px, 0)`;
+      if (heroCanvas) heroCanvas.style.transform = `translate3d(0, ${(scrollTop * 0.14).toFixed(1)}px, 0)`;
     }
   };
 

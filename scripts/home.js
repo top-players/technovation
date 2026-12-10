@@ -50,13 +50,16 @@ function initHeroParticles() {
       return;
     }
     ctx.clearRect(0, 0, w, h);
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const dotFill = isDark ? 'rgba(94, 234, 212, 0.55)' : 'rgba(79, 70, 229, 0.35)';
+    const linePrefix = isDark ? 'rgba(99, 102, 241,' : 'rgba(13, 148, 136,';
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
       a.x = (a.x + a.vx + 1) % 1;
       a.y = (a.y + a.vy + 1) % 1;
       const ax = a.x * w;
       const ay = a.y * h;
-      ctx.fillStyle = 'rgba(34, 211, 238, 0.55)';
+      ctx.fillStyle = dotFill;
       ctx.beginPath();
       ctx.arc(ax, ay, a.r, 0, Math.PI * 2);
       ctx.fill();
@@ -67,7 +70,7 @@ function initHeroParticles() {
         const dy = ay - b.y * h;
         const dist = Math.hypot(dx, dy);
         if (dist < 130) {
-          ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - dist / 130) * 0.28})`;
+          ctx.strokeStyle = `${linePrefix} ${(1 - dist / 130) * (isDark ? 0.28 : 0.2)})`;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(ax, ay);

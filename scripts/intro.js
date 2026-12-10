@@ -26,8 +26,9 @@ function startIntroParticles(canvas) {
   window.addEventListener('resize', resize);
 
   const render = () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = 'rgba(34, 211, 238, 0.45)';
+    ctx.fillStyle = isDark ? 'rgba(94, 234, 212, 0.45)' : 'rgba(79, 70, 229, 0.28)';
     for (const p of particles) {
       p.x = (p.x + p.vx + 1) % 1;
       p.y = (p.y + p.vy + 1) % 1;
@@ -48,7 +49,6 @@ function startIntroParticles(canvas) {
 export function initIntro() {
   const overlay = document.getElementById('intro-overlay');
   const skipBtn = document.getElementById('skip-intro-btn');
-  const replayBtn = document.getElementById('replay-intro-btn');
   const canvas = document.getElementById('intro-canvas');
   if (!overlay) return;
 
@@ -91,13 +91,6 @@ export function initIntro() {
       dismiss();
     }
   });
-
-  if (replayBtn) {
-    replayBtn.addEventListener('click', () => {
-      sessionStorage.removeItem(INTRO_KEY);
-      play();
-    });
-  }
 
   if (sessionStorage.getItem(INTRO_KEY) !== '1') {
     play();

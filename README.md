@@ -8,7 +8,7 @@ A sleek, static-file browser gaming platform built with semantic HTML, CSS desig
 
 ```text
 .
-├── index.html                        # Home page: unified intro, navbar (Games + Intro), hero, spotlight carousel, search/filter grid, About & Developer Credits, footer
+├── index.html                        # Home page: unified intro, navbar (Games), hero, spotlight carousel, search/filter grid, About & Developer Credits, footer
 ├── game.html                         # Immersive theater player: controls bar, controls guide, credits & recommended games
 ├── README.md                         # Setup, customization & deployment guide
 ├── data/
@@ -19,14 +19,16 @@ A sleek, static-file browser gaming platform built with semantic HTML, CSS desig
 ├── scripts/
 │   ├── hooks.js                      # Documented extension hooks (accounts, ads, leaderboard, analytics)
 │   ├── ui.js                         # Shared UI helpers, site/catalog fetchers, scroll progress, page transitions, card builder & 3D tilt
-│   ├── intro.js                      # Unified once-per-session intro overlay with Skip & Replay support
+│   ├── intro.js                      # Unified once-per-session intro overlay with Skip support
 │   ├── home.js                       # Hero particles, spotlight carousel, live search/filter/sort & About/Developer Credits renderer
 │   └── game.js                       # Game loader, theater/fullscreen/restart/mute controls & 404/retry handling
 └── games/
     ├── super-mario/
     │   └── thumbnail.svg             # Super Mario-inspired platformer thumbnail
-    └── highway-runner/
-        └── thumbnail.svg             # Highway Runner thumbnail
+    ├── highway-runner/
+    │   └── thumbnail.svg             # Highway Runner thumbnail
+    └── handcam-table-tennis/
+        └── thumbnail.svg             # Handcam Table Tennis thumbnail
 ```
 
 ## Running Locally
