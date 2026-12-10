@@ -11,7 +11,7 @@
     "description": "A Super Mario-inspired platformer. Run across classic stages, stomp enemies, and collect coins!",
     "thumbnail": "games/super-mario/thumbnail.svg",
     "banner": "games/super-mario/thumbnail.svg",
-    "entry": "https://top-players.github.io/super-mario-/",
+    "entry": "https://supermariotp.netlify.app/",
     "width": 800,
     "height": 600,
     "accentColor": "#ef4444",
