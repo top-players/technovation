@@ -811,6 +811,12 @@ main {
   backdrop-filter: blur(10px);
 }
 
+.feature-pill-highlight {
+  border-color: var(--border-glow);
+  color: var(--text-primary);
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.25), 0 0 12px rgba(56, 189, 248, 0.16);
+}
+
 .feature-dot {
   width: 8px;
   height: 8px;
