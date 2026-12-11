@@ -8,15 +8,22 @@
   <meta property="og:title" content="TECHNOVATION — Browser Gaming Platform" />
   <meta property="og:description" content="Play student-built browser games instantly with keyboard, mouse, and handcam controls." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#f7f8fc" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='34' font-weight='800' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#06070f" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='34' font-weight='800' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles/main.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"
+      }
+    }
+  </script>
   <script>
     (function () {
-      var saved = localStorage.getItem('technovation_theme') || 'light';
+      var saved = localStorage.getItem('technovation_theme') || 'dark';
       var resolved = saved === 'auto'
         ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
         : saved;
@@ -58,10 +65,19 @@
       </a>
       <div class="header-actions">
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="index.html" class="nav-link" aria-current="page">Games</a>
+          <a href="#catalog" class="nav-link" aria-current="page">Games</a>
+          <a href="#about" class="nav-link">About</a>
           <div id="hook-accounts-slot" class="hook-slot" data-hook="accounts"></div>
         </nav>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme">Light</button>
+        <button id="sfx-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle UI sound effects">SFX: Off</button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme">Dark</button>
+        <a href="#about" class="header-dev-card" title="Platform Developer">
+          <span class="header-dev-avatar" aria-hidden="true">DS</span>
+          <span class="header-dev-text">
+            <span class="header-dev-label">Developed by</span>
+            <span class="header-dev-name">Daksh Kumar Saini <span class="header-dev-class">XII - C1</span></span>
+          </span>
+        </a>
       </div>
     </div>
   </header>
@@ -70,17 +86,18 @@
     <section class="hero" aria-labelledby="hero-title">
       <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-copy">
-        <span class="hero-badge">Student Innovation Showcase</span>
+        <span class="hero-badge">Next-Gen Browser Gaming Hub</span>
         <h1 id="hero-title" class="hero-title">
-          <span class="text-reveal">Play Next-Gen</span><br />
-          <span class="text-reveal gradient-text">Browser Games</span>
+          <span class="text-reveal">ONE PLATFORM.</span><br />
+          <span class="text-reveal">FOUR GAMES.</span><br />
+          <span class="text-reveal gradient-text">ENDLESS ENTERTAINMENT.</span>
         </h1>
         <p class="hero-subtitle">
-          Jump straight into student-crafted arcade, racing, and hand-tracking web games — zero installs, instant fullscreen play.
+          Jump straight into student-crafted arcade, racing, sports, and hand-tracking web games — zero installs, instant fullscreen play.
         </p>
         <div class="hero-actions">
-          <a id="hero-play-cta" href="#catalog" class="btn btn-primary">Play Now</a>
-          <a href="#catalog" class="btn btn-secondary">Explore Library</a>
+          <a href="#catalog" class="btn btn-primary">Explore Games</a>
+          <a id="hero-play-cta" href="#catalog" class="btn btn-secondary">Quick Launch</a>
         </div>
       </div>
 
@@ -115,11 +132,34 @@
       </div>
     </section>
 
+    <section class="features-strip" aria-label="Platform features">
+      <div class="feature-pill">
+        <span class="feature-dot" aria-hidden="true"></span>
+        <span>Instant Browser Play — Zero Downloads</span>
+      </div>
+      <div class="feature-pill">
+        <span class="feature-dot" aria-hidden="true"></span>
+        <span>Keyboard, Mouse &amp; Webcam Handcam Ready</span>
+      </div>
+      <div class="feature-pill">
+        <span class="feature-dot" aria-hidden="true"></span>
+        <span>Theater &amp; Fullscreen Viewport</span>
+      </div>
+    </section>
+
+    <section id="recent-section" class="recent-section hidden" aria-labelledby="recent-heading">
+      <div class="catalog-header">
+        <h2 id="recent-heading" class="section-title">Recently Played</h2>
+        <button id="clear-recent-btn" class="btn btn-secondary btn-sm" type="button">Clear History</button>
+      </div>
+      <div id="recent-grid" class="games-grid" role="list"></div>
+    </section>
+
     <div id="hook-ads-slot" class="hook-slot" data-hook="ads"></div>
 
     <section id="catalog" aria-labelledby="games-heading">
       <div class="catalog-header">
-        <h2 id="games-heading" class="section-title">Game Library</h2>
+        <h2 id="games-heading" class="section-title">Featured Games</h2>
         <span id="results-count" class="tag-pill" aria-live="polite">Loading...</span>
       </div>
 
@@ -174,6 +214,8 @@
         <a href="#about">About &amp; Credits</a>
         <a href="game.html?game=super-mario">Super Mario</a>
         <a href="game.html?game=highway-runner">Highway Runner</a>
+        <a href="game.html?game=handcam-table-tennis">Handcam Table Tennis</a>
+        <a href="game.html?game=handcam-devil-surviour">Handcam Devil Surviour</a>
       </div>
     </div>
     <div id="hook-analytics-slot" class="hook-slot" data-hook="analytics"></div>

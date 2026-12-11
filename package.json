@@ -1,0 +1,26 @@
+{
+  "name": "technovation---copy",
+  "version": "1.0.0",
+  "description": "A sleek, static-file browser gaming platform built with semantic HTML, CSS design tokens, and vanilla ES Modules — zero build step required.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/top-players/technovation.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/top-players/technovation/issues"
+  },
+  "homepage": "https://github.com/top-players/technovation#readme",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  }
+}

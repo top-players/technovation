@@ -1,12 +1,16 @@
 import { emitHook } from './hooks.js';
 import { initIntro } from './intro.js';
+import { playSfx } from './sfx.js';
 import {
   PLACEHOLDER_THUMB,
   attachTiltEffect,
   buildGameCard,
+  clearRecentGames,
   fetchCatalog,
   fetchSiteConfig,
+  getFavorites,
   getGameCredits,
+  getRecentGames,
   initGlobalUI,
   prefersReducedMotion
 } from './ui.js';
@@ -436,6 +440,40 @@ function renderAboutSection(site, games) {
   }
 }
 
+function initRecentlyPlayed(games) {
+  const section = document.getElementById('recent-section');
+  const grid = document.getElementById('recent-grid');
+  const clearBtn = document.getElementById('clear-recent-btn');
+  if (!section || !grid) return;
+
+  const renderRecent = () => {
+    const slugs = getRecentGames();
+    const recentGames = slugs
+      .map((slug) => games.find((g) => g.slug === slug))
+      .filter(Boolean);
+
+    if (recentGames.length === 0) {
+      section.classList.add('hidden');
+      grid.innerHTML = '';
+      return;
+    }
+
+    section.classList.remove('hidden');
+    grid.innerHTML = '';
+    for (const game of recentGames) {
+      grid.appendChild(buildGameCard(game));
+    }
+  };
+
+  clearBtn?.addEventListener('click', () => {
+    clearRecentGames();
+    playSfx('click');
+    renderRecent();
+  });
+
+  renderRecent();
+}
+
 function initCatalog(games) {
   const grid = document.getElementById('games-grid');
   const searchInput = document.getElementById('search-input');
@@ -443,7 +481,7 @@ function initCatalog(games) {
   const sortSelect = document.getElementById('sort-select');
   const countLabel = document.getElementById('results-count');
 
-  const categories = ['All', ...new Set(games.map((g) => g.category).filter(Boolean))];
+  const categories = ['All', 'Favorites', ...new Set(games.map((g) => g.category).filter(Boolean))];
   let activeCategory = 'All';
   let query = '';
   let sortBy = 'featured';
@@ -457,6 +495,7 @@ function initCatalog(games) {
     btn.setAttribute('aria-pressed', String(cat === 'All'));
     btn.addEventListener('click', () => {
       activeCategory = cat;
+      playSfx('click');
       Array.from(chipsWrap.children).forEach((c) => {
         const isCurrent = c.textContent === cat;
         c.classList.toggle('active', isCurrent);
@@ -482,8 +521,11 @@ function initCatalog(games) {
 
   function render() {
     const normalized = query.trim().toLowerCase();
+    const favs = activeCategory === 'Favorites' ? new Set(getFavorites()) : null;
     let list = games.filter((g) => {
-      const matchesCat = activeCategory === 'All' || g.category === activeCategory;
+      const matchesCat =
+        activeCategory === 'All' ||
+        (activeCategory === 'Favorites' ? favs.has(g.slug) : g.category === activeCategory);
       if (!matchesCat) return false;
       if (!normalized) return true;
       const haystack = [
@@ -516,7 +558,12 @@ function initCatalog(games) {
 
     list.forEach((game, idx) => {
       const useReveal = !prefersReducedMotion();
-      const card = buildGameCard(game, { reveal: useReveal });
+      const card = buildGameCard(game, {
+        reveal: useReveal,
+        onFavoriteChange: () => {
+          if (activeCategory === 'Favorites') render();
+        }
+      });
       if (useReveal) {
         card.style.transitionDelay = `${Math.min(idx * 60, 240)}ms`;
         revealObserver.observe(card);
@@ -538,10 +585,26 @@ function initCatalog(games) {
   render();
 }
 
+async function initHeroBackground() {
+  const canvas = document.getElementById('hero-canvas');
+  if (!canvas || prefersReducedMotion()) return;
+  try {
+    const { initHero3D } = await import('./hero3d.js');
+    const hero3d = initHero3D(canvas, { prefersReducedMotion: prefersReducedMotion() });
+    if (hero3d) {
+      window.addEventListener('pagehide', () => hero3d.dispose(), { once: true });
+      return;
+    }
+  } catch {
+    // Fall back to lightweight 2D canvas particles if Three.js/WebGL is unavailable
+  }
+  initHeroParticles();
+}
+
 async function initHomePage() {
   initGlobalUI();
   initIntro();
-  initHeroParticles();
+  initHeroBackground();
   emitHook('platform:ready', { page: 'home' });
 
   const grid = document.getElementById('games-grid');
@@ -552,6 +615,7 @@ async function initHomePage() {
     emitHook('catalog:loaded', { count: games.length });
     initSpotlight(games);
     animateCounters(games);
+    initRecentlyPlayed(games);
     initCatalog(games);
     renderAboutSection(site, games);
   } catch (err) {

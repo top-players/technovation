@@ -1,10 +1,12 @@
 import { emitHook } from './hooks.js';
+import { playSfx } from './sfx.js';
 import {
   buildGameCard,
   fetchCatalog,
   fetchSiteConfig,
   getGameCredits,
-  initGlobalUI
+  initGlobalUI,
+  recordRecentGame
 } from './ui.js';
 
 function renderControlsGuide(game) {
@@ -196,6 +198,8 @@ async function initGamePage() {
       restartBtn.disabled = false;
       muteBtn.disabled = false;
       fullscreenBtn.disabled = false;
+      recordRecentGame(game.slug);
+      playSfx('launch');
       frame.focus();
       emitHook('game:launch', { slug: game.slug, title: game.title });
     });

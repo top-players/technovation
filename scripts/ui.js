@@ -1,3 +1,46 @@
+import { isSfxEnabled, playSfx, setSfxEnabled } from './sfx.js';
+
+const FAV_KEY = 'technovation_favorites';
+const RECENT_KEY = 'technovation_recent_games';
+
+export function getFavorites() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+    return Array.isArray(raw) ? raw : [];
+  } catch {
+    return [];
+  }
+}
+
+export function toggleFavorite(slug) {
+  const favs = new Set(getFavorites());
+  const added = !favs.has(slug);
+  if (added) favs.add(slug);
+  else favs.delete(slug);
+  localStorage.setItem(FAV_KEY, JSON.stringify([...favs]));
+  return added;
+}
+
+export function getRecentGames() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    return Array.isArray(raw) ? raw : [];
+  } catch {
+    return [];
+  }
+}
+
+export function recordRecentGame(slug) {
+  if (!slug) return;
+  const list = getRecentGames().filter((s) => s !== slug);
+  list.unshift(slug);
+  localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 4)));
+}
+
+export function clearRecentGames() {
+  localStorage.removeItem(RECENT_KEY);
+}
+
 export const PLACEHOLDER_THUMB =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
@@ -117,8 +160,8 @@ export function initThemeToggle() {
     }
   };
 
-  let currentMode = localStorage.getItem(THEME_KEY) || 'light';
-  if (!['light', 'dark', 'auto'].includes(currentMode)) currentMode = 'light';
+  let currentMode = localStorage.getItem(THEME_KEY) || 'dark';
+  if (!['light', 'dark', 'auto'].includes(currentMode)) currentMode = 'dark';
   applyTheme(currentMode);
 
   mediaQuery.addEventListener('change', () => {
@@ -135,8 +178,26 @@ export function initThemeToggle() {
   }
 }
 
+export function initSfxToggle() {
+  const btn = document.getElementById('sfx-toggle');
+  if (!btn) return;
+  const sync = () => {
+    const on = isSfxEnabled();
+    btn.textContent = on ? 'SFX: On' : 'SFX: Off';
+    btn.setAttribute('aria-pressed', String(on));
+  };
+  sync();
+  btn.addEventListener('click', () => {
+    const next = !isSfxEnabled();
+    setSfxEnabled(next);
+    sync();
+    if (next) playSfx('favorite');
+  });
+}
+
 export function initGlobalUI() {
   initThemeToggle();
+  initSfxToggle();
 
   // Smooth page enter transition
   requestAnimationFrame(() => {
@@ -224,7 +285,7 @@ export function attachTiltEffect(card) {
   });
 }
 
-export function buildGameCard(game, { reveal = false } = {}) {
+export function buildGameCard(game, { reveal = false, onFavoriteChange = null } = {}) {
   const card = document.createElement('article');
   card.className = reveal ? 'game-card reveal-pending' : 'game-card';
   card.setAttribute('role', 'listitem');
@@ -246,6 +307,27 @@ export function buildGameCard(game, { reveal = false } = {}) {
     img.src = PLACEHOLDER_THUMB;
   };
 
+  const favBtn = document.createElement('button');
+  const isFav = getFavorites().includes(game.slug);
+  favBtn.type = 'button';
+  favBtn.className = `game-fav-btn${isFav ? ' active' : ''}`;
+  favBtn.setAttribute('aria-pressed', String(isFav));
+  favBtn.setAttribute('aria-label', `${isFav ? 'Remove' : 'Add'} ${game.title} to favorites`);
+  favBtn.title = isFav ? 'Remove from favorites' : 'Add to favorites';
+  favBtn.textContent = isFav ? '♥' : '♡';
+  favBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const added = toggleFavorite(game.slug);
+    favBtn.classList.toggle('active', added);
+    favBtn.setAttribute('aria-pressed', String(added));
+    favBtn.setAttribute('aria-label', `${added ? 'Remove' : 'Add'} ${game.title} to favorites`);
+    favBtn.title = added ? 'Remove from favorites' : 'Add to favorites';
+    favBtn.textContent = added ? '♥' : '♡';
+    playSfx('favorite');
+    if (onFavoriteChange) onFavoriteChange(game.slug, added);
+  });
+
   const statusPill = document.createElement('span');
   const isPlayable = Boolean(game.entry);
   statusPill.className = `game-status-pill${isPlayable ? ' playable' : ''}`;
@@ -258,9 +340,10 @@ export function buildGameCard(game, { reveal = false } = {}) {
   overlayBtn.href = gameUrl;
   overlayBtn.textContent = isPlayable ? 'Play Now' : 'View Details';
   overlayBtn.setAttribute('aria-label', `${isPlayable ? 'Play' : 'View'} ${game.title}`);
+  overlayBtn.addEventListener('click', () => playSfx('launch'));
   overlay.appendChild(overlayBtn);
 
-  thumbWrap.append(img, statusPill, overlay);
+  thumbWrap.append(img, favBtn, statusPill, overlay);
 
   const body = document.createElement('div');
   body.className = 'game-card-body';
@@ -308,7 +391,8 @@ export function buildGameCard(game, { reveal = false } = {}) {
   playLink.className = 'btn btn-primary btn-sm';
   playLink.style.width = '100%';
   playLink.href = gameUrl;
-  playLink.textContent = isPlayable ? 'Play' : 'Details';
+  playLink.textContent = isPlayable ? 'Play Now' : 'Coming Soon';
+  playLink.addEventListener('click', () => playSfx('launch'));
   actions.appendChild(playLink);
 
   body.appendChild(actions);
