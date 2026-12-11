@@ -83,7 +83,7 @@
   {
     "title": "Handcam Devil Surviour",
     "slug": "handcam-devil-surviour",
-    "developer": "Sparsh Ruhela & Anit Tyagi",
+    "developer": "Sparsh Ruhela & Anik Tyagi",
     "class": "Class IX-B",
     "category": "Action",
     "tags": ["Handcam", "Survival", "Webcam"],
@@ -101,7 +101,7 @@
       { "key": "Mouse / Touch", "action": "Fallback Control" }
     ],
     "credits": [
-      { "role": "Developer", "name": "Sparsh Ruhela & Anit Tyagi" },
+      { "role": "Developer", "name": "Sparsh Ruhela & Anik Tyagi" },
       { "role": "Class", "name": "Class IX-B" }
     ],
     "disclaimer": null
