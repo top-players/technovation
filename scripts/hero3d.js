@@ -53,9 +53,9 @@ export function initHero3D(canvas, { prefersReducedMotion = false } = {}) {
   blueLight.position.set(4.5, -2, 3.5);
   scene.add(blueLight);
 
-  // Main floating gaming cluster (shifted slightly right on wide screens)
+  // Main floating gaming cluster (centered in the open hero space)
   const cluster = new THREE.Group();
-  cluster.position.set(2.4, 0.15, 0);
+  cluster.position.set(0.25, 0.15, 0);
   scene.add(cluster);
 
   // Central energy core
@@ -156,7 +156,7 @@ export function initHero3D(canvas, { prefersReducedMotion = false } = {}) {
   });
 
   // Lightweight cosmic starfield particles
-  const particleCount = 220;
+  const particleCount = 260;
   const positions = new Float32Array(particleCount * 3);
   const colors = new Float32Array(particleCount * 3);
   const cPurple = new THREE.Color(0xa855f7);
@@ -180,10 +180,10 @@ export function initHero3D(canvas, { prefersReducedMotion = false } = {}) {
   particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   const particleMat = track(
     new THREE.PointsMaterial({
-      size: 0.055,
+      size: 0.075,
       vertexColors: true,
       transparent: true,
-      opacity: 0.78,
+      opacity: 0.85,
       depthWrite: false
     })
   );
@@ -197,7 +197,7 @@ export function initHero3D(canvas, { prefersReducedMotion = false } = {}) {
     camera.aspect = width / Math.max(height, 1);
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
-    cluster.position.x = width < 900 ? 0 : 2.35;
+    cluster.position.x = width < 900 ? 0 : 0.25;
     cluster.position.y = width < 900 ? 0.35 : 0.1;
   };
   updateSize();
