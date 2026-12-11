@@ -1,0 +1,27 @@
+THREE.JS EXPERT SKILL — WINDOWS / GOOGLE ANTIGRAVITY
+
+Your workspace folder from the terminal was:
+C:\Users\C035\OneDrive\Desktop\Technovation - Copy
+
+1) Extract the ZIP into that project folder.
+2) Open the project folder in Antigravity.
+3) In PowerShell, from the project root, run:
+
+   npm.cmd install three
+
+   (This avoids the PowerShell npm.ps1 execution-policy error without changing Windows security settings.)
+
+4) Install the skill into this project by running the included PowerShell script:
+
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\threejs-antigravity-skill\install-skill.ps1
+
+   The script only copies the skill folder into .agents\skills\threejs-expert. It does not change your system execution policy.
+
+5) Restart the Antigravity conversation or reload customizations. In the IDE, inspect the Customizations / Agent Skills area. You can also ask:
+
+   Use the threejs-expert skill. Inspect my project and create a simple interactive Three.js scene.
+
+The skill folder must end up at:
+.agents\skills\threejs-expert\SKILL.md
+
+Project dependencies and skill installation are separate: installing the npm package does not install the Agent Skill, and installing the skill does not install npm dependencies.
