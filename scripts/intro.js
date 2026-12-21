@@ -48,7 +48,6 @@ function startIntroParticles(canvas) {
 
 export function initIntro() {
   const overlay = document.getElementById('intro-overlay');
-  const skipBtn = document.getElementById('skip-intro-btn');
   const canvas = document.getElementById('intro-canvas');
   if (!overlay) return;
 
@@ -77,14 +76,9 @@ export function initIntro() {
     overlay.classList.remove('hidden', 'intro-fade-out');
     stopParticles();
     stopParticles = startIntroParticles(canvas);
-    skipBtn?.focus();
     clearTimeout(autoTimer);
-    autoTimer = setTimeout(dismiss, prefersReducedMotion() ? 900 : 2900);
+    autoTimer = setTimeout(dismiss, prefersReducedMotion() ? 1000 : 3200);
   };
-
-  if (skipBtn) {
-    skipBtn.addEventListener('click', dismiss);
-  }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !overlay.classList.contains('hidden')) {

@@ -211,7 +211,11 @@
     "developer": "",
     "class": "",
     "category": "Arcade",
-    "tags": ["Handcam", "Precision", "Webcam"],
+    "tags": [
+      "Handcam",
+      "Precision",
+      "Webcam"
+    ],
     "featured": true,
     "description": "Draw the most accurate circle using real-time hand-tracking or mouse controls.",
     "thumbnail": "games/circle-challange/thumbnail.svg",
@@ -222,8 +226,14 @@
     "accentColor": "#0ea5e9",
     "addedOn": "2026-12-21",
     "controls": [
-      { "key": "Webcam Hand", "action": "Trace Circle" },
-      { "key": "Mouse / Touch", "action": "Fallback Draw Control" }
+      {
+        "key": "Webcam Hand",
+        "action": "Trace Circle"
+      },
+      {
+        "key": "Mouse / Touch",
+        "action": "Fallback Draw Control"
+      }
     ],
     "credits": [],
     "disclaimer": null
