@@ -6,7 +6,11 @@
     "developer": "Tamanna Prakash",
     "class": "Class X-A",
     "category": "Platformer",
-    "tags": ["Retro", "Action", "Keyboard"],
+    "tags": [
+      "Retro",
+      "Action",
+      "Keyboard"
+    ],
     "featured": true,
     "description": "A Super Mario-inspired platformer. Run across classic stages, stomp enemies, and collect coins!",
     "thumbnail": "games/super-mario/thumbnail.svg",
@@ -17,13 +21,28 @@
     "accentColor": "#ef4444",
     "addedOn": "2026-12-08",
     "controls": [
-      { "key": "Arrow Keys / A D", "action": "Move Left & Right" },
-      { "key": "Space / W / Up", "action": "Jump" },
-      { "key": "Shift", "action": "Sprint / Fireball" }
+      {
+        "key": "Arrow Keys / A D",
+        "action": "Move Left & Right"
+      },
+      {
+        "key": "Space / W / Up",
+        "action": "Jump"
+      },
+      {
+        "key": "Shift",
+        "action": "Sprint / Fireball"
+      }
     ],
     "credits": [
-      { "role": "Developer", "name": "Tamanna Prakash" },
-      { "role": "Class", "name": "Class X-A" }
+      {
+        "role": "Developer",
+        "name": "Tamanna Prakash"
+      },
+      {
+        "role": "Class",
+        "name": "Class X-A"
+      }
     ],
     "disclaimer": "Super Mario is a trademark of Nintendo. This is an independent student project inspired by its style and is not affiliated with or endorsed by Nintendo."
   },
@@ -33,7 +52,11 @@
     "developer": "Tamanna Prakash",
     "class": "Class X-A",
     "category": "Racing",
-    "tags": ["Arcade", "Endless", "Keyboard"],
+    "tags": [
+      "Arcade",
+      "Endless",
+      "Keyboard"
+    ],
     "featured": true,
     "description": "Dodge oncoming traffic, weave between lanes, and race down the neon highway at high speed.",
     "thumbnail": "games/highway-runner/thumbnail.svg",
@@ -44,13 +67,28 @@
     "accentColor": "#06b6d4",
     "addedOn": "2026-12-08",
     "controls": [
-      { "key": "Left / Right / A D", "action": "Steer Lane" },
-      { "key": "Up / Down / W S", "action": "Accelerate / Brake" },
-      { "key": "Space", "action": "Boost / Restart" }
+      {
+        "key": "Left / Right / A D",
+        "action": "Steer Lane"
+      },
+      {
+        "key": "Up / Down / W S",
+        "action": "Accelerate / Brake"
+      },
+      {
+        "key": "Space",
+        "action": "Boost / Restart"
+      }
     ],
     "credits": [
-      { "role": "Developer", "name": "Tamanna Prakash" },
-      { "role": "Class", "name": "Class X-A" }
+      {
+        "role": "Developer",
+        "name": "Tamanna Prakash"
+      },
+      {
+        "role": "Class",
+        "name": "Class X-A"
+      }
     ],
     "disclaimer": null
   },
@@ -60,7 +98,11 @@
     "developer": "Kavay Singh",
     "class": "Class X-A",
     "category": "Sports",
-    "tags": ["Handcam", "Webcam", "Motion"],
+    "tags": [
+      "Handcam",
+      "Webcam",
+      "Motion"
+    ],
     "featured": true,
     "description": "Play fast-paced table tennis rallies using real-time hand-tracking camera controls.",
     "thumbnail": "games/handcam-table-tennis/thumbnail.svg",
@@ -71,12 +113,24 @@
     "accentColor": "#8b5cf6",
     "addedOn": "2026-12-09",
     "controls": [
-      { "key": "Webcam Hand", "action": "Move Paddle" },
-      { "key": "Mouse", "action": "Fallback Paddle Control" }
+      {
+        "key": "Webcam Hand",
+        "action": "Move Paddle"
+      },
+      {
+        "key": "Mouse",
+        "action": "Fallback Paddle Control"
+      }
     ],
     "credits": [
-      { "role": "Developer", "name": "Kavay Singh" },
-      { "role": "Class", "name": "Class X-A" }
+      {
+        "role": "Developer",
+        "name": "Kavay Singh"
+      },
+      {
+        "role": "Class",
+        "name": "Class X-A"
+      }
     ],
     "disclaimer": null
   },
@@ -86,7 +140,11 @@
     "developer": "Sparsh Ruhela & Anik Tyagi",
     "class": "Class IX-B",
     "category": "Action",
-    "tags": ["Handcam", "Survival", "Webcam"],
+    "tags": [
+      "Handcam",
+      "Survival",
+      "Webcam"
+    ],
     "featured": false,
     "description": "Survive relentless waves of devils using real-time hand-tracking camera controls.",
     "thumbnail": "games/handcam-devil-surviour/thumbnail.svg",
@@ -97,35 +155,52 @@
     "accentColor": "#f43f5e",
     "addedOn": "2026-12-10",
     "controls": [
-      { "key": "Webcam Hand", "action": "Aim & Dodge" },
-      { "key": "Mouse / Touch", "action": "Fallback Control" }
+      {
+        "key": "Webcam Hand",
+        "action": "Aim & Dodge"
+      },
+      {
+        "key": "Mouse / Touch",
+        "action": "Fallback Control"
+      }
     ],
     "credits": [
-      { "role": "Developer", "name": "Sparsh Ruhela & Anik Tyagi" },
-      { "role": "Class", "name": "Class IX-B" }
+      {
+        "role": "Developer",
+        "name": "Sparsh Ruhela & Anik Tyagi"
+      },
+      {
+        "role": "Class",
+        "name": "Class IX-B"
+      }
     ],
     "disclaimer": null
-  }
-,
+  },
   {
     "title": "Fruit Ninja",
     "slug": "fruit-ninja",
     "developer": "",
     "class": "",
     "category": "Arcade",
-    "tags": ["Action", "Slice", "Arcade"],
-    "featured": false,
-    "description": "Slice flying fruit with swift combos while dodging bombs in fast-paced arcade action.",
+    "tags": [
+      "Arcade",
+      "Action",
+      "Slice"
+    ],
+    "featured": true,
+    "description": "Slice flying fruit in mid-air while dodging bombs for high-score combos.",
     "thumbnail": "games/fruit-ninja/thumbnail.svg",
     "banner": "games/fruit-ninja/thumbnail.svg",
-    "entry": "",
+    "entry": "https://top-players.github.io/Fruit-cutter/",
     "width": 800,
     "height": 600,
-    "accentColor": "#22c55e",
+    "accentColor": "#10b981",
     "addedOn": "2026-12-21",
     "controls": [
-      { "key": "Mouse / Touch", "action": "Slice Fruit" },
-      { "key": "Webcam Hand", "action": "Motion Slice (if supported)" }
+      {
+        "key": "Mouse / Touch / Handcam",
+        "action": "Swipe to Slice"
+      }
     ],
     "credits": [],
     "disclaimer": null
@@ -137,11 +212,11 @@
     "class": "",
     "category": "Arcade",
     "tags": ["Handcam", "Precision", "Webcam"],
-    "featured": false,
+    "featured": true,
     "description": "Draw the most accurate circle using real-time hand-tracking or mouse controls.",
     "thumbnail": "games/circle-challange/thumbnail.svg",
     "banner": "games/circle-challange/thumbnail.svg",
-    "entry": "",
+    "entry": "https://top-players.github.io/circle/",
     "width": 800,
     "height": 600,
     "accentColor": "#0ea5e9",
