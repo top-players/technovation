@@ -106,4 +106,28 @@
     ],
     "disclaimer": null
   }
+,
+  {
+    "title": "Fruit Ninja",
+    "slug": "fruit-ninja",
+    "developer": "",
+    "class": "",
+    "category": "Arcade",
+    "tags": ["Action", "Slice", "Arcade"],
+    "featured": false,
+    "description": "Slice flying fruit with swift combos while dodging bombs in fast-paced arcade action.",
+    "thumbnail": "games/fruit-ninja/thumbnail.svg",
+    "banner": "games/fruit-ninja/thumbnail.svg",
+    "entry": "",
+    "width": 800,
+    "height": 600,
+    "accentColor": "#22c55e",
+    "addedOn": "2026-12-21",
+    "controls": [
+      { "key": "Mouse / Touch", "action": "Slice Fruit" },
+      { "key": "Webcam Hand", "action": "Motion Slice (if supported)" }
+    ],
+    "credits": [],
+    "disclaimer": null
+  }
 ]
