@@ -269,21 +269,23 @@ iframe:focus-visible {
 }
 
 .intro-logo {
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 8vw, 4.6rem);
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-family: 'Orbitron', var(--font-display);
+  font-size: clamp(2.4rem, 8.5vw, 5rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
   background: var(--gradient-accent);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 6px 26px rgba(139, 92, 246, 0.35));
   opacity: 0;
   animation: logoReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.2s;
   will-change: transform, opacity;
 }
 
 .intro-tagline {
-  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-size: clamp(0.98rem, 2.3vw, 1.2rem);
+  letter-spacing: 0.04em;
   color: var(--text-secondary);
   opacity: 0;
   animation: fadeSlideUp 0.5s ease forwards 0.45s;
@@ -295,7 +297,7 @@ iframe:focus-visible {
   background: var(--border-subtle);
   border-radius: var(--radius-pill);
   overflow: hidden;
-  margin-top: var(--space-2);
+  margin-top: var(--space-3);
 }
 
 .intro-progress-bar {
@@ -308,80 +310,36 @@ iframe:focus-visible {
   will-change: transform;
 }
 
-.intro-dev-card {
-  margin-top: var(--space-3);
-  padding: 1.5px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(120deg, #4f46e5, #0d9488, #8b5cf6, #22d3ee);
-  background-size: 240% 240%;
-  box-shadow: var(--shadow-card), var(--shadow-glow);
+.intro-credit-footer {
+  position: absolute;
+  bottom: clamp(1.35rem, 4vh, 2.5rem);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 0 var(--space-4);
+  text-align: center;
   opacity: 0;
-  animation:
-    fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.6s,
-    borderShift 5s ease infinite;
-  will-change: transform, opacity;
+  animation: fadeSlideUp 0.55s ease forwards 0.65s;
 }
 
-.intro-dev-card-inner {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding: 0.9rem 1.35rem;
-  border-radius: calc(var(--radius-md) - 1.5px);
-  background: var(--bg-card-inner);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  text-align: left;
+.intro-credit-line {
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
 }
 
-.intro-dev-avatar {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: var(--gradient-accent);
-  color: var(--text-on-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1rem;
-  flex-shrink: 0;
-  box-shadow: var(--shadow-glow);
-}
-
-.intro-dev-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.intro-dev-label {
-  font-size: 0.72rem;
+.intro-credit-line strong {
+  color: var(--text-secondary);
   font-weight: 600;
-  letter-spacing: 0.08em;
+}
+
+.intro-credit-class {
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-bright);
-}
-
-.intro-dev-name {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.intro-dev-class {
-  display: inline-block;
-  align-self: flex-start;
-  margin-top: 0.1rem;
-  padding: 0.14rem 0.6rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--cat-text);
-  background: var(--cat-bg);
-  border: 1px solid var(--cat-border);
+  color: var(--text-muted);
+  opacity: 0.85;
 }
 
 /* Sticky Glass Navbar */
